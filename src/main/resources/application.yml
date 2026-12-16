@@ -1,0 +1,13 @@
+iridium:
+  server:
+    host: 0.0.0.0
+    port: 8080
+  openapi:
+    path: /api-docs
+    title: Iridium Project API
+    version: 0.1.0
+  actuator:
+    health-details: true
+
+app:
+  greeting: Hello
