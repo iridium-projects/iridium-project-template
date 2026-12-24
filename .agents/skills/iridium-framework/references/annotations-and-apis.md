@@ -23,7 +23,10 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | Validation | `@Valid`, `Validation`, `ConstraintViolation` | `cc.asylum.iridium.validation` |
 | Constraints | `@NotNull`, `@Nullable`, `@NotBlank`, `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Digits`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero`, `@Pattern`, `@Past`, `@Future`, `@AssertTrue`, `@AssertFalse`, `@EscapeHtml`, `@Constraint` | `cc.asylum.iridium.validation.annotation` |
 | Events | `@Event`, `@Subscribe`, `EventBus`, `StartupEvent`, `ShutdownEvent` | `cc.asylum.iridium.event` |
-| WebSockets | `@WSController` | `cc.asylum.iridium` |
+| WebSockets | `@WSController`, `WebSocket` | `cc.asylum.iridium` |
+| WebSockets | `WebSocketServer`, `WebSocketServerLifecycle` | `cc.asylum.iridium.ws.server` |
+| WebSockets | `WebSocketConfig` | `cc.asylum.iridium.config` |
+| WebSockets | `WebSocketTargetEndpoint`, `WebSocketEndpointResolver` | `cc.asylum.iridium.ws.client` |
 | OpenAPI | `@OpenApi`, `@OpenApiOperation`, `@OpenApiParameter`, `@OpenApiRequestBody`, `@OpenApiResponse`, `@OpenApiTag`, `@OpenApiTags` | `cc.asylum.iridium.web.openapi.annotation` |
 | Actuator | `HealthIndicator`, `Health`, `HealthStatus` | `cc.asylum.iridium.actuator.health` |
 
@@ -32,7 +35,7 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | Block | Properties & Helpers | Defaults |
 | --- | --- | --- |
 | *(root)* | `version`, `platformVersion`, `mainClass` | `27.0.0`, platform version, `"cc.asylum.iridium.Main"` |
-| `components { }` | `useDefaults`, `disable(slots...)`, `use("group:artifact[:version]")` | `useDefaults = true` (Undertow, Avaje JSON, Jackson XML) |
+| `components { }` | `useDefaults`, `disable(slots...)`, `use("group:artifact[:version]")` | `useDefaults = true` (dynamically wires required slots: Undertow, Avaje JSON, Jackson XML; WebSockets when `iridium-ws` is declared) |
 | `extensions { }` | `useDefaults`, `defaults`, `disable(modules...)`, `enable("group:artifact[:version]")` | `useDefaults = true` |
 | `dev { }` | `hotReload`, `restartOnSchemaChange`, `watchDirs`, `host`, `port`, `debug`, `debugPort`, `jvmArgs`, `args` | `hotReload = true`, `restartOnSchemaChange = true`, `debug = false`, `debugPort = 5005` |
 | `packaging { }` | `fatJar` | `true` (disables `jar`, configures `shadowJar` with `mergeServiceFiles()`) |
@@ -45,6 +48,10 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | `iridium.server.host` | `0.0.0.0` | HTTP bind host |
 | `iridium.server.port` | `8080` | HTTP bind port |
 | `iridium.server.offload-all` | `false` | Offload all routes (including bodyless ones) off the IO thread |
+| `iridium.ws.host` | `0.0.0.0` | WebSocket bind host (and fallback client host) |
+| `iridium.ws.port` | `8081` | WebSocket bind port (and fallback client port) |
+| `iridium.ws.max-frame-size` | `65536` | Maximum aggregated WebSocket frame payload length (clamped `>= 1024`) |
+| `iridium.ws.client.url` | *(unset)* | Optional default outbound WebSocket client target URL |
 | `iridium.openapi.path` | `/api-docs` | Swagger UI / spec base path |
 | `iridium.openapi.title` | *(app title)* | OpenAPI document title |
 | `iridium.openapi.version` | *(app version)* | OpenAPI document version |

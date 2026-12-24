@@ -21,7 +21,12 @@ Configured in [build.gradle.kts](../../../build.gradle.kts) via
 `id("cc.asylum.iridium") version "27.0.0"`:
 
 - Default `mainClass` is `cc.asylum.iridium.Main` (no bootstrap class needed).
-- Default slots: Undertow (`web-server`), Avaje JSON (`json`), Jackson XML (`xml`).
+- Default slots are wired dynamically from `requires` in module descriptors:
+  `iridium-web` -> Undertow (`web-server`), `iridium-serialization` -> Avaje
+  JSON (`json`) & Jackson XML (`xml`). WebSockets are opt-in: add
+  `implementation("cc.asylum:iridium-ws")` (or a `websocket` component) to
+  dynamically wire `iridium-netty-websocket` and mirror the `iridium-ws`
+  annotation processor.
 - Packaging: plain `jar` is disabled; `shadowJar` builds a fat JAR with
   `mergeServiceFiles()` so multiple `META-INF/services` registrars survive.
 - Pre-installed extensions in this template:
@@ -72,11 +77,17 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 - Lookup order: CLI args > env vars > system properties > classpath
   (`application.yml` / `application.yaml` / `application.properties`, base then
   profile). See [application.yml](../../../src/main/resources/application.yml).
-- Bind via `@ConfigurationProperties("prefix")` records (with `@Default`) — see
+- Bind via `@ConfigurationProperties("prefix")` records (with `@Default`,
+  `@Nullable`, and compact-constructor invariants) — see
   [AppConfig.java](../../../src/main/java/com/example/iridium/config/AppConfig.java)
-  — or `@Value`. Missing required keys fail startup.
+  — or `@Value` constructor DI. Avoid manual `Config.*` or `ConfigLookup`
+  calls. Missing required keys fail startup.
 - Built-in server keys: `iridium.server.host` (`0.0.0.0`),
   `iridium.server.port` (`8080`), `iridium.server.offload-all` (`false`).
+- Built-in WebSocket keys (when `iridium-ws` is enabled): `iridium.ws.host`
+  (`0.0.0.0`), `iridium.ws.port` (`8081`), `iridium.ws.max-frame-size`
+  (`65536`, clamped `>= 1024`), `iridium.ws.client.url` (optional default
+  outbound target URL).
 
 ### Serialization
 - Annotate DTOs/records with `@Serializable`
@@ -98,9 +109,10 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 - Hook startup/shutdown by subscribing to `StartupEvent` and `ShutdownEvent`
   (`cc.asylum.iridium.event.*`, published synchronously by
   `EventBusLifecycle`), or implement
-  `cc.asylum.iridium.core.lifecycle.ApplicationLifecycle` as a `@Component` or
-  `@ServiceProvider` to participate in startup, reload, keep-alive, and
-  reverse-priority shutdown orchestrated by `cc.asylum.iridium.Iridium`.
+  `cc.asylum.iridium.core.lifecycle.ApplicationLifecycle` (prefer `@Component`
+  with constructor DI; `BeanPool` takes precedence over `@ServiceProvider`) to
+  participate in startup, reload, keep-alive, and reverse-priority shutdown
+  orchestrated by `cc.asylum.iridium.Iridium`.
 
 ### OpenAPI
 - **Annotation-first:** Annotate controllers with `@OpenApiTag`, `@OpenApi`,
