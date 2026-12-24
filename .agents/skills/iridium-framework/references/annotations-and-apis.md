@@ -19,6 +19,8 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | Router (tests) | `Router`, `Request` | `cc.asylum.iridium.web.router` |
 | HTTP client | `@HttpClient` | `cc.asylum.iridium.web.http` |
 | Config | `@ConfigurationProperties`, `@Default`, `@Value`, `Config` | `cc.asylum.iridium.config` |
+| Web server | `WebServerConfig` | `cc.asylum.iridium.web.config` |
+| Web server | `WebServer`, `WebServerLifecycle` | `cc.asylum.iridium.web.webserver` |
 | Serialization | `@Serializable`, `Serializers`, `ObjectMapper` | `cc.asylum.iridium.serialization` |
 | Validation | `@Valid`, `Validation`, `ConstraintViolation` | `cc.asylum.iridium.validation` |
 | Constraints | `@NotNull`, `@Nullable`, `@NotBlank`, `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Digits`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero`, `@Pattern`, `@Past`, `@Future`, `@AssertTrue`, `@AssertFalse`, `@EscapeHtml`, `@Constraint` | `cc.asylum.iridium.validation.annotation` |
