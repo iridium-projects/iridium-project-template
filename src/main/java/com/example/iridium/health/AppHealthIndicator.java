@@ -1,8 +1,8 @@
 package com.example.iridium.health;
 
-import cc.asylum.iridium.actuator.health.Health;
-import cc.asylum.iridium.actuator.health.HealthIndicator;
-import cc.asylum.iridium.core.component.Component;
+import io.iridium4j.actuator.health.Health;
+import io.iridium4j.actuator.health.HealthIndicator;
+import io.iridium4j.core.component.Component;
 import com.example.iridium.config.AppConfig;
 
 /**

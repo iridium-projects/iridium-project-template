@@ -1,6 +1,6 @@
 package com.example.iridium.model;
 
-import cc.asylum.iridium.serialization.Serializable;
+import io.iridium4j.serialization.Serializable;
 
 /**
  * Serializable JSON response returned by the example greeting endpoint.

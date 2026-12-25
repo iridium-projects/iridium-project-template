@@ -18,20 +18,20 @@ files — there is zero runtime reflection or classpath scanning.
 ## Project Setup & Commands
 
 Configured in [build.gradle.kts](../../../build.gradle.kts) via
-`id("cc.asylum.iridium") version "27.0.0"`:
+`id("io.iridium4j") version "27.0.0"`:
 
-- Default `mainClass` is `cc.asylum.iridium.Main` (no bootstrap class needed).
+- Default `mainClass` is `io.iridium4j.Main` (no bootstrap class needed).
 - Default slots are wired dynamically from `requires` in module descriptors:
   `iridium-web` -> Undertow (`web-server`), `iridium-serialization` -> Avaje
   JSON (`json`) & Jackson XML (`xml`). WebSockets are opt-in: add
-  `implementation("cc.asylum:iridium-ws")` (or a `websocket` component) to
+  `implementation("io.iridium4j:iridium-ws")` (or a `websocket` component) to
   dynamically wire `iridium-netty-websocket` and mirror the `iridium-ws`
   annotation processor.
 - Packaging: plain `jar` is disabled; `shadowJar` builds a fat JAR with
   `mergeServiceFiles()` so multiple `META-INF/services` registrars survive.
 - Pre-installed extensions in this template:
-  - `cc.asylum:iridium-openapi` — Swagger UI at `/api-docs`, spec at `/api-docs/openapi.json`
-  - `cc.asylum:iridium-actuator` — `/actuator/health`, `/actuator/info`, `/actuator/metrics`
+  - `io.iridium4j:iridium-openapi` — Swagger UI at `/api-docs`, spec at `/api-docs/openapi.json`
+  - `io.iridium4j:iridium-actuator` — `/actuator/health`, `/actuator/info`, `/actuator/metrics`
 
 ```bash
 ./gradlew iridiumDev             # Run with hot-reloading agent (recompile via ./gradlew classes)
@@ -70,7 +70,7 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
   `@Blocking`, or set `iridium.server.offload-all=true`.
 
 ### Middleware
-- Implement `cc.asylum.iridium.web.middleware.Middleware` as a `@Component`.
+- Implement `io.iridium4j.web.middleware.Middleware` as a `@Component`.
 - Runs in ascending `priority()`; short-circuit by not calling `next.proceed()`.
 
 ### Configuration
@@ -107,12 +107,12 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 - Publish via `EventBus.publish(...)` (returns `Result<Unit, ...>` — a full
   lane is an error value, not a thrown exception).
 - Hook startup/shutdown by subscribing to `StartupEvent` and `ShutdownEvent`
-  (`cc.asylum.iridium.event.*`, published synchronously by
+  (`io.iridium4j.event.*`, published synchronously by
   `EventBusLifecycle`), or implement
-  `cc.asylum.iridium.core.lifecycle.ApplicationLifecycle` (prefer `@Component`
+  `io.iridium4j.core.lifecycle.ApplicationLifecycle` (prefer `@Component`
   with constructor DI; `BeanPool` takes precedence over `@ServiceProvider`) to
   participate in startup, reload, keep-alive, and reverse-priority shutdown
-  orchestrated by `cc.asylum.iridium.Iridium`.
+  orchestrated by `io.iridium4j.Iridium`.
 
 ### OpenAPI
 - **Annotation-first:** Annotate controllers with `@OpenApiTag`, `@OpenApi`,
@@ -139,7 +139,7 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
   `router.dispatch(new Request(method, path, headers, queryParams, cookies, body))`
   to exercise routing, middleware, validation, serialization, events, OpenAPI,
   and Actuator without opening a socket.
-- **Avoid `@Internal` types:** Application packages outside `cc.asylum.iridium.*`
+- **Avoid `@Internal` types:** Application packages outside `io.iridium4j.*`
   must not reference `@Internal` framework types (`InternalUsageProcessor` emits
   compiler warnings).
 - **Code style (`.editorconfig`):** UTF-8, LF, 2-space indent for Java, max

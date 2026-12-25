@@ -4,9 +4,9 @@ A starter project template for building applications with **Iridium** ("Hardwire
 
 ## What's Included
 
-- **Iridium Gradle Plugin (`cc.asylum.iridium`)** — compile-time dependency injection, routing, configuration, serialization, and fat-JAR packaging (`shadowJar`)
-- **Actuator (`cc.asylum:iridium-actuator`)** — `/actuator/health`, `/actuator/info`, `/actuator/metrics`, plus an example custom `HealthIndicator`
-- **OpenAPI & Swagger UI (`cc.asylum:iridium-openapi`)** — interactive docs at `/api-docs` and spec at `/api-docs/openapi.json`
+- **Iridium Gradle Plugin (`io.iridium4j`)** — compile-time dependency injection, routing, configuration, serialization, and fat-JAR packaging (`shadowJar`)
+- **Actuator (`io.iridium4j:iridium-actuator`)** — `/actuator/health`, `/actuator/info`, `/actuator/metrics`, plus an example custom `HealthIndicator`
+- **OpenAPI & Swagger UI (`io.iridium4j:iridium-openapi`)** — interactive docs at `/api-docs` and spec at `/api-docs/openapi.json`
 - **Hot Reloading (`iridiumDev`)** — automatic `iridium-hot-reloading` Java agent wiring with class and resource watching
 - **Keep a Changelog** — `CHANGELOG.md` following [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)
 - **`.gitignore`**, **`.editorconfig`**, **`.gitattributes`**, and **Gradle 9 Wrapper**

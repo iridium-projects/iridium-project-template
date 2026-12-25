@@ -1,14 +1,14 @@
 package com.example.iridium.controller;
 
-import cc.asylum.iridium.web.controller.RestController;
-import cc.asylum.iridium.web.controller.mapping.GET;
-import cc.asylum.iridium.web.controller.parameter.RequestParam;
-import cc.asylum.iridium.web.openapi.annotation.OpenApi;
-import cc.asylum.iridium.web.openapi.annotation.OpenApiOperation;
-import cc.asylum.iridium.web.openapi.annotation.OpenApiParameter;
-import cc.asylum.iridium.web.openapi.annotation.OpenApiResponse;
-import cc.asylum.iridium.web.openapi.annotation.OpenApiTag;
-import cc.asylum.iridium.web.response.Response;
+import io.iridium4j.web.controller.RestController;
+import io.iridium4j.web.controller.mapping.GET;
+import io.iridium4j.web.controller.parameter.RequestParam;
+import io.iridium4j.web.openapi.annotation.OpenApi;
+import io.iridium4j.web.openapi.annotation.OpenApiOperation;
+import io.iridium4j.web.openapi.annotation.OpenApiParameter;
+import io.iridium4j.web.openapi.annotation.OpenApiResponse;
+import io.iridium4j.web.openapi.annotation.OpenApiTag;
+import io.iridium4j.web.response.Response;
 import com.example.iridium.config.AppConfig;
 import com.example.iridium.model.GreetingResponse;
 

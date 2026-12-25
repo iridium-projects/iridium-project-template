@@ -1,7 +1,7 @@
 package com.example.iridium.config;
 
-import cc.asylum.iridium.config.ConfigurationProperties;
-import cc.asylum.iridium.config.Default;
+import io.iridium4j.config.ConfigurationProperties;
+import io.iridium4j.config.Default;
 
 /**
  * Application configuration properties bound from the {@code app} prefix.

@@ -6,37 +6,37 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 
 | Area | Type / Annotation | Package |
 | --- | --- | --- |
-| Bootstrap | `Iridium`, `Main` | `cc.asylum.iridium` |
-| Lifecycle | `ApplicationLifecycle` | `cc.asylum.iridium.core.lifecycle` |
-| DI | `@Component` | `cc.asylum.iridium.core.component` |
-| DI | `@Bean`, `BeanPool` | `cc.asylum.iridium.core.bean` |
-| Results | `Result`, `Ok`, `Err`, `Unit` | `cc.asylum.iridium.core.result` |
-| Controllers | `@RestController`, `@Blocking` | `cc.asylum.iridium.web.controller` |
-| HTTP methods | `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@HEAD`, `@OPTIONS`, `@PUSH` | `cc.asylum.iridium.web.controller.mapping` |
-| Parameters | `@PathVariable`, `@RequestParam`, `@RequestHeader`, `@CookieValue`, `@RequestBody` | `cc.asylum.iridium.web.controller.parameter` |
-| Responses | `Response` | `cc.asylum.iridium.web.response` |
-| Middleware | `Middleware`, `MiddlewareChain` | `cc.asylum.iridium.web.middleware` |
-| Router (tests) | `Router`, `Request` | `cc.asylum.iridium.web.router` |
-| HTTP client | `@HttpClient` | `cc.asylum.iridium.web.http` |
-| Config | `@ConfigurationProperties`, `@Default`, `@Value`, `Config` | `cc.asylum.iridium.config` |
-| Web server | `WebServerConfig` | `cc.asylum.iridium.web.config` |
-| Web server | `WebServer`, `WebServerLifecycle` | `cc.asylum.iridium.web.webserver` |
-| Serialization | `@Serializable`, `Serializers`, `ObjectMapper` | `cc.asylum.iridium.serialization` |
-| Validation | `@Valid`, `Validation`, `ConstraintViolation` | `cc.asylum.iridium.validation` |
-| Constraints | `@NotNull`, `@Nullable`, `@NotBlank`, `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Digits`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero`, `@Pattern`, `@Past`, `@Future`, `@AssertTrue`, `@AssertFalse`, `@EscapeHtml`, `@Constraint` | `cc.asylum.iridium.validation.annotation` |
-| Events | `@Event`, `@Subscribe`, `EventBus`, `StartupEvent`, `ShutdownEvent` | `cc.asylum.iridium.event` |
-| WebSockets | `@WSController`, `WebSocket` | `cc.asylum.iridium` |
-| WebSockets | `WebSocketServer`, `WebSocketServerLifecycle` | `cc.asylum.iridium.ws.server` |
-| WebSockets | `WebSocketConfig` | `cc.asylum.iridium.config` |
-| WebSockets | `WebSocketTargetEndpoint`, `WebSocketEndpointResolver` | `cc.asylum.iridium.ws.client` |
-| OpenAPI | `@OpenApi`, `@OpenApiOperation`, `@OpenApiParameter`, `@OpenApiRequestBody`, `@OpenApiResponse`, `@OpenApiTag`, `@OpenApiTags` | `cc.asylum.iridium.web.openapi.annotation` |
-| Actuator | `HealthIndicator`, `Health`, `HealthStatus` | `cc.asylum.iridium.actuator.health` |
+| Bootstrap | `Iridium`, `Main` | `io.iridium4j` |
+| Lifecycle | `ApplicationLifecycle` | `io.iridium4j.core.lifecycle` |
+| DI | `@Component` | `io.iridium4j.core.component` |
+| DI | `@Bean`, `BeanPool` | `io.iridium4j.core.bean` |
+| Results | `Result`, `Ok`, `Err`, `Unit` | `io.iridium4j.core.result` |
+| Controllers | `@RestController`, `@Blocking` | `io.iridium4j.web.controller` |
+| HTTP methods | `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@HEAD`, `@OPTIONS`, `@PUSH` | `io.iridium4j.web.controller.mapping` |
+| Parameters | `@PathVariable`, `@RequestParam`, `@RequestHeader`, `@CookieValue`, `@RequestBody` | `io.iridium4j.web.controller.parameter` |
+| Responses | `Response` | `io.iridium4j.web.response` |
+| Middleware | `Middleware`, `MiddlewareChain` | `io.iridium4j.web.middleware` |
+| Router (tests) | `Router`, `Request` | `io.iridium4j.web.router` |
+| HTTP client | `@HttpClient` | `io.iridium4j.web.http` |
+| Config | `@ConfigurationProperties`, `@Default`, `@Value`, `Config` | `io.iridium4j.config` |
+| Web server | `WebServerConfig` | `io.iridium4j.web.config` |
+| Web server | `WebServer`, `WebServerLifecycle` | `io.iridium4j.web.webserver` |
+| Serialization | `@Serializable`, `Serializers`, `ObjectMapper` | `io.iridium4j.serialization` |
+| Validation | `@Valid`, `Validation`, `ConstraintViolation` | `io.iridium4j.validation` |
+| Constraints | `@NotNull`, `@Nullable`, `@NotBlank`, `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Digits`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero`, `@Pattern`, `@Past`, `@Future`, `@AssertTrue`, `@AssertFalse`, `@EscapeHtml`, `@Constraint` | `io.iridium4j.validation.annotation` |
+| Events | `@Event`, `@Subscribe`, `EventBus`, `StartupEvent`, `ShutdownEvent` | `io.iridium4j.event` |
+| WebSockets | `@WSController`, `WebSocket` | `io.iridium4j` |
+| WebSockets | `WebSocketServer`, `WebSocketServerLifecycle` | `io.iridium4j.ws.server` |
+| WebSockets | `WebSocketConfig` | `io.iridium4j.config` |
+| WebSockets | `WebSocketTargetEndpoint`, `WebSocketEndpointResolver` | `io.iridium4j.ws.client` |
+| OpenAPI | `@OpenApi`, `@OpenApiOperation`, `@OpenApiParameter`, `@OpenApiRequestBody`, `@OpenApiResponse`, `@OpenApiTag`, `@OpenApiTags` | `io.iridium4j.web.openapi.annotation` |
+| Actuator | `HealthIndicator`, `Health`, `HealthStatus` | `io.iridium4j.actuator.health` |
 
 ## `iridium { ... }` Gradle DSL
 
 | Block | Properties & Helpers | Defaults |
 | --- | --- | --- |
-| *(root)* | `version`, `platformVersion`, `mainClass` | `27.0.0`, platform version, `"cc.asylum.iridium.Main"` |
+| *(root)* | `version`, `platformVersion`, `mainClass` | `27.0.0`, platform version, `"io.iridium4j.Main"` |
 | `components { }` | `useDefaults`, `disable(slots...)`, `use("group:artifact[:version]")` | `useDefaults = true` (dynamically wires required slots: Undertow, Avaje JSON, Jackson XML; WebSockets when `iridium-ws` is declared) |
 | `extensions { }` | `useDefaults`, `defaults`, `disable(modules...)`, `enable("group:artifact[:version]")` | `useDefaults = true` |
 | `dev { }` | `hotReload`, `restartOnSchemaChange`, `watchDirs`, `host`, `port`, `debug`, `debugPort`, `jvmArgs`, `args` | `hotReload = true`, `restartOnSchemaChange = true`, `debug = false`, `debugPort = 5005` |

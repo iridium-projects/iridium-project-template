@@ -4,10 +4,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import cc.asylum.iridium.core.bean.BeanPool;
-import cc.asylum.iridium.web.response.Response;
-import cc.asylum.iridium.web.router.Request;
-import cc.asylum.iridium.web.router.Router;
+import io.iridium4j.core.bean.BeanPool;
+import io.iridium4j.web.response.Response;
+import io.iridium4j.web.router.Request;
+import io.iridium4j.web.router.Router;
 import com.example.iridium.model.GreetingResponse;
 import java.util.List;
 import java.util.Map;
