@@ -8,14 +8,14 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | --- | --- | --- |
 | Bootstrap | `Iridium`, `Main` | `io.iridium4j` |
 | Lifecycle | `ApplicationLifecycle` | `io.iridium4j.core.lifecycle` |
-| DI | `@Component` | `io.iridium4j.core.component` |
+| DI | `@Component`, `@Middleware` | `io.iridium4j.core.component` |
 | DI | `@Bean`, `BeanPool` | `io.iridium4j.core.bean` |
 | Results | `Result`, `Ok`, `Err`, `Unit` | `io.iridium4j.core.result` |
 | Controllers | `@RestController`, `@Blocking` | `io.iridium4j.web.controller` |
 | HTTP methods | `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@HEAD`, `@OPTIONS`, `@PUSH` | `io.iridium4j.web.controller.mapping` |
 | Parameters | `@PathVariable`, `@RequestParam`, `@RequestHeader`, `@CookieValue`, `@RequestBody` | `io.iridium4j.web.controller.parameter` |
 | Responses | `Response` | `io.iridium4j.web.response` |
-| Middleware | `Middleware`, `MiddlewareChain` | `io.iridium4j.web.middleware` |
+| Middleware | `MiddlewareHandler`, `MiddlewareChain` | `io.iridium4j.web.middleware` |
 | Router (tests) | `Router`, `Request` | `io.iridium4j.web.router` |
 | HTTP client | `@HttpClient` | `io.iridium4j.web.http` |
 | Config | `@ConfigurationProperties`, `@Default`, `@Value`, `Config` | `io.iridium4j.config` |

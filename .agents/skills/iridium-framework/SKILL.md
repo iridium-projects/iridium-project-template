@@ -29,6 +29,9 @@ Configured in [build.gradle.kts](../../../build.gradle.kts) via
   annotation processor.
 - Packaging: plain `jar` is disabled; `shadowJar` builds a fat JAR with
   `mergeServiceFiles()` so multiple `META-INF/services` registrars survive.
+- Lombok is automatically wired onto `compileOnly`, `annotationProcessor`,
+  `testCompileOnly`, and `testAnnotationProcessor` (never packaged into the
+  runtime classpath or fat JAR).
 - Pre-installed extensions in this template:
   - `io.iridium4j:iridium-openapi` — Swagger UI at `/api-docs`, spec at `/api-docs/openapi.json`
   - `io.iridium4j:iridium-actuator` — `/actuator/health`, `/actuator/info`, `/actuator/metrics`
@@ -50,8 +53,8 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 
 ### Dependency Injection
 - Mark beans with `@Component` or `@Bean` factory methods.
-- Every `@Register` type (`@Component`, `@RestController`, `@WSController`,
-  `@HttpClient`) **must have exactly one constructor**.
+- Every `@Register` type (`@Component`, `@Middleware`, `@RestController`,
+  `@WSController`, `@HttpClient`) **must have exactly one constructor**.
 - Constructor parameters resolve from `BeanPool` by type (`T` -> `get`,
   `List<T>` -> `all`, `Optional<T>` -> `find`) unless bound by `@Value`.
 - No qualifiers, scopes, or runtime proxies.
@@ -70,8 +73,10 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
   `@Blocking`, or set `iridium.server.offload-all=true`.
 
 ### Middleware
-- Implement `io.iridium4j.web.middleware.Middleware` as a `@Component`.
-- Runs in ascending `priority()`; short-circuit by not calling `next.proceed()`.
+- Implement `io.iridium4j.web.middleware.MiddlewareHandler` and annotate with
+  `@Middleware(priority = ...)` (`io.iridium4j.core.component.Middleware`,
+  default priority `0`).
+- Runs in ascending priority order; short-circuit by not calling `next.proceed()`.
 
 ### Configuration
 - Lookup order: CLI args > env vars > system properties > classpath
