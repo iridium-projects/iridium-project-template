@@ -1,6 +1,7 @@
 package com.example.iridium;
 
 import com.example.iridium.model.GreetingResponse;
+import io.iridium4j.config.test.TestProperty;
 import io.iridium4j.test.ApplicationTest;
 import io.iridium4j.test.InjectBean;
 import io.iridium4j.web.config.WebServerConfig;
@@ -42,8 +43,8 @@ final class GreetingTest {
     assertEquals("Hello, Iridium!", namedBody.message());
 
     this.http.get("/actuator/health").send().expectOk();
-    this.http.get("/actuator/info").send().expectOk();
-    this.http.get("/actuator/metrics").send().expectOk();
+    this.http.get("/actuator/info").send().expectNotFound();
+    this.http.get("/actuator/metrics").send().expectNotFound();
 
     this.http.get("/api-docs/openapi.json")
         .send()
@@ -51,5 +52,14 @@ final class GreetingTest {
         .expectContentType("application/json")
         .expectBodyContains("/api/hello")
         .expectBodyContains("Iridium Project API");
+  }
+
+  @Test
+  @TestProperty(key = "iridium.actuator.info-enabled", value = "true")
+  @TestProperty(key = "iridium.actuator.metrics-enabled", value = "true")
+  void optInActuatorInfoAndMetricsEndpointsWork() {
+    this.http.get("/actuator/health").send().expectOk();
+    this.http.get("/actuator/info").send().expectOk();
+    this.http.get("/actuator/metrics").send().expectOk();
   }
 }

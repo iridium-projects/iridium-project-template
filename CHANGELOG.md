@@ -22,3 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 ### Security
+
+- Scoped `pluginManagement` `mavenLocal()` resolution in `settings.gradle.kts` to `io.iridium4j` and `iridium` groups (`INFO-02`).
+- Updated `GreetingTest` and `README.md` to align with default-disabled `/actuator/info` and `/actuator/metrics` endpoints (`INFO-04`) and added an opt-in `@TestProperty` test verifying explicit enablement.
+- Synced the bundled `.agents/skills/iridium-framework/` AI skill with hardened framework defaults, server/WebSocket/event/OpenAPI/Actuator configuration keys, validation/routing/response contracts, and Gradle DSL options.
