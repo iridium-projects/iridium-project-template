@@ -8,7 +8,7 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | --- | --- | --- |
 | Bootstrap | `Iridium`, `Main` | `io.iridium4j` |
 | Lifecycle | `ApplicationLifecycle` | `io.iridium4j.core.lifecycle` |
-| DI | `@Component`, `@Middleware` | `io.iridium4j.core.component` |
+| DI | `@Component`, `@Service`, `@Middleware`, `@Inject` | `io.iridium4j.core.component` |
 | DI | `@Bean`, `BeanPool` | `io.iridium4j.core.bean` |
 | Results | `Result`, `Ok`, `Err`, `Unit` | `io.iridium4j.core.result` |
 | Controllers | `@RestController`, `@Blocking` | `io.iridium4j.web.controller` |
@@ -30,7 +30,7 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | WebSockets | `WebSocketConfig` | `io.iridium4j.config` |
 | WebSockets | `WebSocketTargetEndpoint`, `WebSocketEndpointResolver` | `io.iridium4j.ws.client` |
 | OpenAPI | `@OpenApi`, `@OpenApiOperation`, `@OpenApiParameter`, `@OpenApiRequestBody`, `@OpenApiResponse`, `@OpenApiTag`, `@OpenApiTags` | `io.iridium4j.web.openapi.annotation` |
-| Actuator | `HealthIndicator`, `Health`, `HealthStatus` | `io.iridium4j.actuator.health` |
+| Actuator | `@HealthIndicator`, `HealthIndicatorHandler`, `Health`, `HealthStatus` | `io.iridium4j.actuator.health` |
 
 ## `iridium { ... }` Gradle DSL
 

@@ -25,7 +25,7 @@ Configured in [build.gradle.kts](../../../build.gradle.kts) via
   `iridium-web` -> Undertow (`web-server`), `iridium-serialization` -> Avaje
   JSON (`json`) & Jackson XML (`xml`). WebSockets are opt-in: add
   `implementation("io.iridium4j:iridium-ws")` (or a `websocket` component) to
-  dynamically wire `iridium-netty-websocket` and mirror the `iridium-ws`
+  dynamically wire `iridium-websocket-netty` and mirror the `iridium-ws`
   annotation processor.
 - Packaging: plain `jar` is disabled; `shadowJar` builds a fat JAR with
   `mergeServiceFiles()` so multiple `META-INF/services` registrars survive.
@@ -53,8 +53,10 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 
 ### Dependency Injection
 - Mark beans with `@Component` or `@Bean` factory methods.
-- Every `@Register` type (`@Component`, `@Middleware`, `@RestController`,
-  `@WSController`, `@HttpClient`) **must have exactly one constructor**.
+- Every `@Register` type (`@Component`, `@Service`, `@Middleware`,
+  `@HealthIndicator`, `@RestController`, `@WSController`, `@HttpClient`) wires
+  its sole constructor automatically; when declaring multiple constructors,
+  annotate the target constructor with `@Inject` (`io.iridium4j.core.component.Inject`).
 - Constructor parameters resolve from `BeanPool` by type (`T` -> `get`,
   `List<T>` -> `all`, `Optional<T>` -> `find`) unless bound by `@Value`.
 - No qualifiers, scopes, or runtime proxies.
@@ -128,7 +130,7 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
   `@Register(inherited = true)`).
 
 ### Actuator
-- Implement `HealthIndicator` as a `@Component` to contribute custom health
+- Annotate a `HealthIndicatorHandler` implementation with `@HealthIndicator` to contribute custom health
   checks — see [AppHealthIndicator.java](../../../src/main/java/com/example/iridium/health/AppHealthIndicator.java).
 
 ### Error Handling (`Result<T, E>`)

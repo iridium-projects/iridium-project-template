@@ -15,11 +15,4 @@ iridium {
 dependencies {
     implementation("io.iridium4j:iridium-openapi")
     implementation("io.iridium4j:iridium-actuator")
-
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-}
-
-tasks.test {
-    useJUnitPlatform()
 }
