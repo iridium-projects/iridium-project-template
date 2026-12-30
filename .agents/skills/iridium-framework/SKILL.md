@@ -74,21 +74,19 @@ via `id("iridium.settings") version "27.0.0"`:
 See [annotations-and-apis.md](./references/annotations-and-apis.md) for exact
 fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 
-### Dependency Injection
-- Mark beans with `@Component` or `@Bean` factory methods.
-- Every `@Register` type (`@Component`, `@Service`, `@Middleware`,
-  `@HealthIndicator`, `@RestController`, `@WSController`, `@HttpClient`) wires
-  its sole constructor automatically; when declaring multiple constructors,
-  annotate the target constructor with `@Inject` (`io.iridium4j.core.component.Inject`).
-- Constructor parameters resolve from `BeanPool` by type (`T` -> `get`,
-  `List<T>` -> `all`, `Optional<T>` -> `find`) unless bound by `@Value`.
-- `BeanPool.register` rejects duplicate bean names across modules. No
-  qualifiers, scopes, or runtime proxies.
+### Dependency Injection, Meta-Annotations, Conditions & Compile-Time AOP
+- Mark beans with `@Component` or `@Bean` factory methods, or compose reusable stereotypes with meta-annotations and `@AliasFor` (`io.iridium4j.codegen.AliasFor`).
+- **`@DefaultBean`** (`io.iridium4j.core.component.DefaultBean`): Fallback bean automatically shadowed whenever any non-default active bean matches the same name or lookup type.
+- **Declarative conditions** (`io.iridium4j.core.condition.*`): Gate beans, `@Bean` factories, controllers, and routes with `@RequiresProperty`, `@RequiresBean`, or `@RequiresMissingBean`.
+- **Zero-reflection compile-time AOP** (`io.iridium4j.core.aop.*`): Define `@InterceptorBinding` annotations and `@Interceptor` `MethodInterceptor` beans; non-final managed beans receive generated `<Type>$$Intercepted` subclasses at compile time.
+- **Caching (`io.iridium4j:iridium-cache`)**: Use `@Cacheable` and `@CacheEvict` on non-final beans, backed by `@DefaultBean InMemoryCacheBackend` (override by supplying a custom `@Component` implementing `CacheBackend`).
+- Every `@Register` type (`@Component`, `@Service`, `@Middleware`, `@Interceptor`, `@HealthIndicator`, `@RestController`, `@WSController`, `@HttpClient`) wires its sole constructor automatically; when declaring multiple constructors, annotate the target constructor with `@Inject` (`io.iridium4j.core.component.Inject`).
+- Constructor parameters resolve from `BeanPool` by type (`T` -> `get`, `List<T>` -> `all`, `Optional<T>` -> `find`) unless bound by `@Value`.
+- `BeanPool.register` rejects duplicate non-default bean names across modules.
 
-### HTTP Controllers, Responses & Threading Pitfall
-- Annotate controllers with `@RestController("/prefix")` and methods with
-  `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@HEAD`, `@OPTIONS`, or `@PUSH`.
-  See [GreetingController.java](../../../src/main/java/com/example/iridium/controller/GreetingController.java).
+### HTTP Controllers, Clients, Responses & Threading Pitfall
+- Annotate controllers with `@RestController("/prefix")` (or composed stereotypes) and methods with `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@HEAD`, `@OPTIONS`, or `@PUSH`. Route paths support `${property:default}` placeholders and `@RequiresProperty` guards. See [GreetingController.java](../../../src/main/java/com/example/iridium/controller/GreetingController.java).
+- `@HttpClient` interfaces support composed stereotypes, optional `value()`, `${property:default}` base URLs, and `@GET`/`@POST`/`@PUT`/`@PATCH`/`@DELETE`/`@HEAD`/`@OPTIONS` alongside `@RequestMapping`.
 - Bind inputs with `@PathVariable`, `@RequestParam`, `@RequestHeader`,
   `@CookieValue`, and `@RequestBody`.
   - JSON object `@RequestBody` routes require `Content-Type: application/json`
@@ -164,7 +162,9 @@ fully qualified names and the full `iridium { ... }` Gradle DSL reference.
 
 ### Validation & HTML Escaping
 - Annotate fields/record components with constraints (`@NotNull`, `@NotBlank`,
-  `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Pattern`, `@Positive`, etc.),
+  `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Pattern`, `@Positive`, etc.
+  — all composable via meta-annotations + `@AliasFor`), custom
+  `@Constraint(validatedBy = ...)` implementing `ConstraintValidator<A, T>`,
   `@Sensitive`, and `@EscapeHtml`.
 - **`@Sensitive`:** Marks fields, parameters, or record components so rejected
   values are redacted (`null`) in `ConstraintViolation` reports (sensitive field

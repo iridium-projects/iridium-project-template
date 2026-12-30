@@ -8,8 +8,13 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | --- | --- | --- |
 | Bootstrap | `Iridium`, `Main` | `io.iridium4j` |
 | Lifecycle | `ApplicationLifecycle` | `io.iridium4j.core.lifecycle` |
-| DI | `@Component`, `@Service`, `@Middleware`, `@Inject` | `io.iridium4j.core.component` |
+| DI | `@Component`, `@Service`, `@Middleware`, `@Inject`, `@DefaultBean` | `io.iridium4j.core.component` |
 | DI | `@Bean`, `BeanPool` | `io.iridium4j.core.bean` |
+| Conditions | `@RequiresProperty`, `@RequiresProperties`, `@RequiresBean`, `@RequiresMissingBean`, `BeanConditions` | `io.iridium4j.core.condition` |
+| AOP | `@InterceptorBinding`, `@Interceptor`, `MethodInterceptor`, `InvocationContext`, `InterceptedMethod` | `io.iridium4j.core.aop` |
+| Cache | `@Cacheable`, `@CacheEvict`, `CacheBackend`, `InMemoryCacheBackend`, `CacheEntry` | `io.iridium4j.cache` |
+| Meta-annotations | `@AliasFor`, `@Register` | `io.iridium4j.codegen` |
+| Visibility | `@Spi`, `@Internal` | `io.iridium4j.core.annotation` |
 | Results | `Result`, `Ok`, `Err`, `Unit` | `io.iridium4j.core.result` |
 | Controllers | `@RestController`, `@Blocking` | `io.iridium4j.web.controller` |
 | HTTP methods | `@GET`, `@POST`, `@PUT`, `@PATCH`, `@DELETE`, `@HEAD`, `@OPTIONS`, `@PUSH` | `io.iridium4j.web.controller.mapping` |
@@ -22,7 +27,7 @@ Quick lookup for building Iridium applications (framework version `27.0.0`).
 | Web server | `WebServerConfig` | `io.iridium4j.web.config` |
 | Web server | `WebServer`, `WebServerLifecycle` | `io.iridium4j.web.webserver` |
 | Serialization | `@Serializable`, `Serializers`, `ObjectMapper` | `io.iridium4j.serialization` |
-| Validation | `@Valid`, `Validation`, `ConstraintViolation` | `io.iridium4j.validation` |
+| Validation | `@Valid`, `Validation`, `ConstraintViolation`, `ConstraintValidator` | `io.iridium4j.validation` |
 | Constraints | `@NotNull`, `@Nullable`, `@NotBlank`, `@NotEmpty`, `@Email`, `@Size`, `@Min`, `@Max`, `@Digits`, `@Positive`, `@PositiveOrZero`, `@Negative`, `@NegativeOrZero`, `@Pattern`, `@Past`, `@Future`, `@AssertTrue`, `@AssertFalse`, `@EscapeHtml`, `@Sensitive`, `@Constraint` | `io.iridium4j.validation.annotation` |
 | Events | `@Event`, `@Subscribe`, `EventBus`, `StartupEvent`, `ShutdownEvent` | `io.iridium4j.event` |
 | WebSockets | `@WSController`, `WebSocket` | `io.iridium4j` |
